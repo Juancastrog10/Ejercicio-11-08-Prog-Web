@@ -1,0 +1,144 @@
+/* --- Contenedor de todas las cards --- */
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* Segunda fila con 2 cards centradas */
+.cards-container .card:nth-child(4) {
+  grid-column-start: 2; /* Segunda columna */
+}
+
+.cards-container .card:nth-child(5) {
+  grid-column-start: 3; /* Tercera columna */
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .cards-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .cards-container .card:nth-child(4),
+  .cards-container .card:nth-child(5) {
+    grid-column-start: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .cards-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- Estilo de cada card --- */
+.card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(255,255,255,0.15), rgba(255,255,255,0.05));
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.2);
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  padding-bottom: 16px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+}
+
+/* Imagen con zoom y overlay degradado */
+.card-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+  transition: transform 0.5s ease;
+}
+
+.card:hover .card-img {
+  transform: scale(1.1);
+}
+
+/* Overlay degradado sobre imagen */
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 200px;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0));
+  z-index: 1;
+  pointer-events: none;
+}
+
+.card h3 {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-top: 16px;
+  color: white;
+  z-index: 2;
+}
+
+.card p {
+  color: rgba(255,255,255,0.85);
+  font-size: 0.95rem;
+  margin: 8px 0 12px;
+  padding: 0 12px;
+  z-index: 2;
+}
+
+/* Botón moderno */
+.card button {
+  padding: 10px 16px;
+  background: linear-gradient(135deg, #ff6ec4, #7873f5);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.4s ease, transform 0.3s ease;
+}
+
+.card button:hover {
+  background: linear-gradient(135deg, #7873f5, #ff6ec4);
+  transform: scale(1.05);
+}
+
+.card button:disabled {
+  background: rgba(255,255,255,0.2);
+  cursor: not-allowed;
+  color: rgba(255,255,255,0.6);
+}
+
+/* Fondo general oscuro para que destaque */
+body {
+  background: linear-gradient(120deg, #1e1e1e, #2d2d2d);
+  font-family: 'Poppins', sans-serif;
+}
+.card-chip {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 3;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: #fff;
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+  backdrop-filter: blur(6px);
+}
+
+.card.is-bought {
+  outline: 1px solid rgba(0, 198, 255, 0.35);
+  filter: saturate(0.85);
+}
